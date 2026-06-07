@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="canbanBoard.css">
+        <title> Canban Board </title>
+        <meta charset="UTF-8">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header>
+            <div class="header-container">
+                <div class="header__panel">
+                    <input id="panel-input" placeholder="Press Task">
+                    <button id="create-btn">Create task</button>
+                </div>
+            </div>
+        </header>
+        <main>
+            <div class="main-container">
+                <div class="task-title__panel">
+                    <h3 id="doneTasks-title">Done Tasks 
+                        <span id="doneTasks-counter"></span>
+                    </h3>
+
+                    <h3 id="todoTasks-title">Todo Tasks
+                        <span id="todoTasks-counter"></span>
+                    </h3>
+
+                    <h3 id="deniedTasks-title">Denied Tasks
+                        <span id="deniedTasks-counter"></span>
+                    </h3>
+                    
+                    <h3 id="inProgressTasks-title">In Progress Tasks
+                        <span id="inProgressTasks-counter"></span>
+                    </h3>
+                </div>
+                <div class="tasks">
+                    <ul id="doneTasks" data-status="done"></ul>
+                    <ul id="todoTasks" data-status="todo"></ul>
+                    <ul id="deniedTasks" data-status="denied"></ul>
+                    <ul id="inProgressTasks" data-status="inProgress"></ul>
+                </div>
+            </div>
+        </main>
+    </body>
+    <script src="canbanBoard.js"></script>
+</html>
