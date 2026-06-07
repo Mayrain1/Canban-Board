@@ -125,18 +125,17 @@ tasksLists.addEventListener("click", (e) => {
     
     const status = e.target.dataset.status;
     const action = e.target.dataset.action;
-    console.log(action);
 
     if (status) {
         task.status = status;
-        refresh();
+        updateTask();
         return;
     }
 
     if (action === "importanceUp") {
         if (task.importance < 5) {
             task.importance++;
-            refresh();
+            updateTask();
         };
         return;
     }
@@ -144,14 +143,14 @@ tasksLists.addEventListener("click", (e) => {
     if (action === "importanceDown") {
         if (task.importance > 0) {
             task.importance--;
-            refresh();
+            updateTask();
         };
         return;
     }
 
     if (action === "delete") {
         tasks = tasks.filter(t => t.id !== id);
-        refresh();
+        updateTask();
         return;
     }
 });
@@ -161,9 +160,11 @@ function renderTasks(tasks) {
     todoTasksList.innerHTML = "";
     deniedTasksList.innerHTML = "";
     inProgressTasksList.innerHTML = "";
+
     for (let task of tasks) {
         createTask(task);
     };
+
     updateCounter();
 };
 
@@ -183,10 +184,6 @@ function updateTask() {
     renderTasks(tasks);
 };
 
-function refresh() {
-    updateTask();
-    updateCounter();
-};
 
 Object.values(lists).forEach(column => {
     column.addEventListener("dragover", (e) => {
