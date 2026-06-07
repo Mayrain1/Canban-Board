@@ -1,6 +1,6 @@
-# Kanban Board
+# Canban Board
 
-Simple Kanban Board written with Vanilla JavaScript.
+Simple Canban Board written with Vanilla JavaScript.
 
 ## Features
 
